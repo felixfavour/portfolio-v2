@@ -1,0 +1,74 @@
+---
+import "../styles/wrapped.css"
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#1b0a2e" />
+    <title>For one person</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="sky" aria-hidden="true">
+      <canvas id="stars"></canvas>
+      <div class="sun"></div>
+      <svg class="city lagos" viewBox="0 0 520 150" preserveAspectRatio="xMinYMax meet">
+        <path d="M0 150V96h26v-18h22v72h10V60h30v90h8V84h34v66z"></path>
+        <path d="M150 150v-34c14-34 34-46 58-46s44 12 58 46v34h-12v-26h-92v26z"></path>
+        <path d="M278 150V44h8V30h10V8h3v22h10v14h8v106z"></path>
+        <path d="M326 150v-14h72L430 20h6l32 116h52v14z"></path>
+        <g class="wires"><path d="M433 24 340 136M433 40 360 136M433 58 380 136M433 24 516 136M433 40 500 136M433 58 486 136"></path></g>
+      </svg>
+      <svg class="city philly" viewBox="0 0 520 150" preserveAspectRatio="xMaxYMax meet">
+        <path d="M0 150v-16h60C64 90 70 60 76 40h7c4 26 24 74 92 80V40h7c6 30 14 66 22 94h36v16z"></path>
+        <path d="M250 150V92h26v58h6V52h8l6-14 6-10V6h3v22l6 10 6 14h8v98h8V80h30v70z"></path>
+        <path d="M372 150V98h22V62h6V46l8-14V20h4v12l8 14v16h6v36h22v52z"></path>
+        <path d="M456 150V26l8-10h22l8 10v124zM500 150V88h20v62z"></path>
+      </svg>
+    </div>
+
+    <main id="stage"></main>
+
+    <form id="gate" autocomplete="off">
+      <p class="gate-q">What’s one thing I’d prefer <em>not</em> to call you to my friends?</p>
+      <label class="slots" for="answer">
+        <span class="sr">Your answer, ten letters</span>
+        <input id="answer" type="text" maxlength="10" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" />
+        <span class="cells" aria-hidden="true"></span>
+      </label>
+      <p class="gate-hint" id="hint">Ten letters. You only get one try, so think about it hard.</p>
+      <button class="hold" id="submit" type="submit" disabled><span>That’s my answer</span></button>
+    </form>
+
+    <nav id="bar" hidden>
+      <div class="ticks" id="ticks" role="progressbar" aria-label="Progress"></div>
+      <button id="prev" type="button">Back</button>
+      <button id="see" type="button" class="see">See the chat</button>
+      <button id="music" type="button" aria-pressed="false">Music</button>
+      <button id="next" type="button" class="next">Next</button>
+    </nav>
+
+    <dialog id="sheet">
+      <header>
+        <h2>The receipts</h2>
+        <button id="close" type="button">Close</button>
+      </header>
+      <div id="thread" tabindex="0"></div>
+    </dialog>
+
+    <noscript>This page needs JavaScript to open.</noscript>
+    <script>
+      import "../scripts/wrapped.js"
+    </script>
+  </body>
+</html>
